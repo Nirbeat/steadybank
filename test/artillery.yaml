@@ -1,0 +1,28 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 10
+      arrivalRate: 5
+      rampTo: 20
+      name: "Calentamiento (Subiendo de 5 a 20 usuarios/seg)"
+    - duration: 15
+      arrivalRate: 20
+      name: "Carga Sostenida (20 usuarios/seg constantes)"
+
+scenarios:
+  - name: "Registro, Login y Consulta de Balance"
+    flow:
+      - post:
+          url: "/api/session/register"
+          capture:
+            - json: "$.email"
+              as: "userEmail"
+      - post:
+          url: "/api/session/login"
+          json:
+            email: "{{ userEmail }}"
+          capture:
+            - json: "$.account.number"
+              as: "accNumber"
+      - get:
+          url: "/api/accounts/{{ accNumber }}"
