@@ -1,3 +1,5 @@
+import AccountDAO from "../models/dao/AccountDAO.js";
+
 export async function getAccountByNumber(req, res, next) {
     try {
         const requiredAccount = await AccountDAO.getByNumber(req.params.accountNumber);
